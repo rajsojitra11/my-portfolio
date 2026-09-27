@@ -35,8 +35,10 @@
 
   <body>
     <div class="site-bg" aria-hidden="true">
-      <div class="bg-glow bg-glow-a"></div>
-      <div class="bg-glow bg-glow-b"></div>
+      <canvas class="bg-canvas" id="bgCanvas"></canvas>
+      <div class="bg-ambient"></div>
+      <div class="bg-vignette"></div>
+      <div class="bg-grain"></div>
     </div>
 
     <header class="topbar" id="topbar">
@@ -183,7 +185,7 @@
             <article class="timeline-item">
               <div class="timeline-head">
                 <h3>Backend Developer Intern | Rainstream Technology</h3>
-                <span>Nov 2026 - Apr 2026</span>
+                <span>Nov 2025 - Apr 2026</span>
               </div>
               <p>Ahmedabad, Gujarat</p>
               <ul>
@@ -292,7 +294,16 @@
         <div class="container reveal">
           <p class="eyebrow">Projects</p>
           <h2>Highlighted platforms</h2>
-          <div class="projects-grid">
+        <div class="projects-rail-wrap">
+          <div
+            class="projects-rail"
+            id="projectsRail"
+            tabindex="0"
+            role="region"
+            aria-label="Project showcase, scroll horizontally to see all projects"
+          >
+            <div class="projects-track" id="projectsTrack">
+              <div class="projects-set" id="projectsSet">
             <article class="project">
               <img
                 src="assets/img/projects/ERP.png"
@@ -602,6 +613,15 @@
                 </details>
               </div>
             </article>
+              </div>
+            </div>
+
+            <div class="rail-hint">
+              <span class="rail-progress" aria-hidden="true"
+                ><span id="railProgress"></span
+              ></span>
+              <span class="rail-hint-text">Drag or scroll to explore</span>
+            </div>
           </div>
         </div>
       </section>
@@ -624,13 +644,25 @@
             data-script-url="https://script.google.com/macros/s/AKfycbyzcbYN6SpAjal1LKCV3coLaXw6aQOkWt_gNVpLOjthZZVn0WTbSPo8U8ubatJCATQUKw/exec"
           >
             <label for="name">Name</label>
-            <input id="name" name="name" type="text" required />
+            <input id="name" name="name" type="text" placeholder="Your full name" required />
 
             <label for="email">Email</label>
-            <input id="email" name="email" type="email" required />
+            <input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="you@company.com"
+              required
+            />
 
             <label for="message">Message</label>
-            <textarea id="message" name="message" rows="5" required></textarea>
+            <textarea
+              id="message"
+              name="message"
+              rows="5"
+              placeholder="Tell me about your project, timeline, and budget."
+              required
+            ></textarea>
 
             <button type="submit" class="btn btn-primary">Send Message</button>
           </form>
