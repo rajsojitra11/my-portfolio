@@ -6,12 +6,14 @@
     <title>Raj Sojitra | Full-Stack Web Developer</title>
     <meta
       name="description"
-      content="Portfolio of Raj Sojitra, Full-Stack Web Developer focused on Laravel, PHP, MySQL, and responsive web applications."
+      content="Portfolio of Raj Sojitra, a Full-Stack Web Developer in Gujarat, India specializing in Laravel, PHP, MySQL, Flutter, ERP, and CRM solutions."
     />
     <meta
       name="keywords"
       content="Raj Sojitra, full stack developer, Laravel developer, PHP developer, web portfolio"
     />
+    <meta name="theme-color" content="#070b14" />
+    <meta name="color-scheme" content="dark" />
 
     <link href="assets/img/portfolio.png" rel="icon" />
     <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon" />
@@ -27,9 +29,13 @@
       href="assets/vendor/bootstrap-icons/bootstrap-icons.css"
       rel="preload"
       as="style"
-      onload="this.rel='stylesheet'"
+      onload="this.rel = 'stylesheet'"
     />
-    <noscript><link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet" /></noscript>
+    <noscript
+      ><link
+        href="assets/vendor/bootstrap-icons/bootstrap-icons.css"
+        rel="stylesheet"
+    /></noscript>
     <link href="assets/css/main.css" rel="stylesheet" />
   </head>
 
@@ -37,6 +43,12 @@
     <div class="site-bg" aria-hidden="true">
       <canvas class="bg-canvas" id="bgCanvas"></canvas>
       <div class="bg-ambient"></div>
+      <div class="bg-aurora">
+        <span class="aurora-blob aurora-blob--a"></span>
+        <span class="aurora-blob aurora-blob--b"></span>
+        <span class="aurora-blob aurora-blob--c"></span>
+      </div>
+      <div class="bg-grid"></div>
       <div class="bg-vignette"></div>
       <div class="bg-grain"></div>
     </div>
@@ -51,13 +63,15 @@
         <button
           class="menu-toggle"
           id="menuToggle"
+          type="button"
           aria-label="Open navigation"
           aria-expanded="false"
+          aria-controls="siteNav"
         >
           <i class="bi bi-list"></i>
         </button>
 
-        <nav class="nav" id="siteNav">
+        <nav class="nav" id="siteNav" aria-label="Primary navigation">
           <a href="#home">Home</a>
           <a href="#about">About</a>
           <a href="#skills">Skills</a>
@@ -71,68 +85,140 @@
 
     <main>
       <section class="hero section" id="home">
+        <div class="hero-glow hero-glow--a" aria-hidden="true"></div>
+        <div class="hero-glow hero-glow--b" aria-hidden="true"></div>
         <div class="container hero-grid reveal">
-          <div>
-            <p class="eyebrow">Available for Freelance</p>
-            <h1>
-              Full-Stack Web Developer crafting reliable, business-ready
-              products.
+          <div class="hero-main">
+            <p class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>Available for
+              Freelance
+            </p>
+            <h1 class="hero-title">
+              Building modern web products that
+              <span class="text-gradient">scale with your business.</span>
             </h1>
             <p class="hero-copy">
-              I am Raj Sojitra, based in Ahmedabad, building secure and scalable
-              web applications with Laravel, PHP, MySQL, and modern front-end
-              practices.
+              I&rsquo;m Raj Sojitra, a Full-Stack Web Developer based in
+              Gujarat, India, crafting secure, high-performance ERP, CRM, and
+              custom web solutions with Laravel, PHP, MySQL, and Flutter.
             </p>
             <div class="hero-cta">
-              <a class="btn btn-primary" href="#projects">View Projects</a>
-              <a class="btn btn-ghost" href="mailto:rajsojitra52@gmail.com"
-                >Hire Me</a
-              >
+              <a class="btn btn-primary" href="#projects"
+                >View Projects <i class="bi bi-arrow-right"></i
+              ></a>
+              <a class="btn btn-ghost" href="#contact"
+                >Let&rsquo;s Talk <i class="bi bi-chat-dots"></i
+              ></a>
+            </div>
+            <div class="hero-stats">
+              <div class="hero-stat">
+                <div class="hero-stat-icon">
+                  <i class="bi bi-briefcase"></i>
+                </div>
+                <div><strong>1+</strong><span>Years Experience</span></div>
+              </div>
+              <div class="hero-stat">
+                <div class="hero-stat-icon">
+                  <i class="bi bi-rocket-takeoff"></i>
+                </div>
+                <div><strong>8+</strong><span>Projects Delivered</span></div>
+              </div>
+              <div class="hero-stat">
+                <div class="hero-stat-icon">
+                  <i class="bi bi-broadcast"></i>
+                </div>
+                <div><strong>2</strong><span>Live Products</span></div>
+              </div>
             </div>
           </div>
 
           <aside class="hero-card">
-            <img src="assets/img/c2.png" alt="Raj Sojitra" width="240" height="240" fetchpriority="high" />
-            <div class="quick-meta">
-              <span><i class="bi bi-geo-alt"></i> Ahmedabad, Gujarat</span>
-              <span><i class="bi bi-telephone"></i> +91 84692 83448</span>
-              <span><i class="bi bi-envelope"></i> rajsojitra52@gmail.com</span>
+            <div class="hero-card-top">
+              <span class="hero-status"
+                ><span class="hero-status-dot"></span>Open to work</span
+              >
+              <span class="hero-card-badge"
+                ><i class="bi bi-geo-alt"></i> India</span
+              >
             </div>
-            <h2>Raj Sojitra</h2>
-            <p>Full-Stack Web Developer</p>
-            <div class="socials">
-              <a
-                href="https://github.com/rajsojitra11?tab=repositories"
-                target="_blank"
-                rel="noopener"
-                aria-label="GitHub"
-                ><i class="bi bi-github"></i
-              ></a>
-              <a
-                href="https://www.linkedin.com/in/raj-sojitra-0a96bb2a6?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
-                target="_blank"
-                rel="noopener"
-                aria-label="LinkedIn"
-                ><i class="bi bi-linkedin"></i
-              ></a>
-              <a
-                href="https://www.instagram.com/the_raj_patel__01/profilecard/?igsh=MWZ1bXc5azl3dHRzcA=="
-                target="_blank"
-                rel="noopener"
-                aria-label="Instagram"
-                ><i class="bi bi-instagram"></i
-              ></a>
-              <a href="mailto:rajsojitra52@gmail.com" aria-label="Email"
-                ><i class="bi bi-envelope"></i
-              ></a>
+            <div class="hero-avatar-wrap">
+              <div class="hero-avatar-ring" aria-hidden="true"></div>
+              <div class="hero-avatar-core" aria-hidden="true">
+                <div class="hero-avatar-grid"></div>
+                <div class="hero-avatar-glow"></div>
+                <div class="hero-avatar-initials">
+                  <span>RS</span>
+                  <small>Code. Build. Scale.</small>
+                </div>
+                <div class="hero-avatar-orbit">
+                  <span class="ha-orbit-dot ha-orbit-dot--a"></span>
+                  <span class="ha-orbit-dot ha-orbit-dot--b"></span>
+                  <span class="ha-orbit-dot ha-orbit-dot--c"></span>
+                </div>
+              </div>
+              <span class="hero-float-badge hero-float-badge--role"
+                ><i class="bi bi-patch-check-fill"></i> Full-Stack Dev</span
+              >
+              <span class="hero-float-badge hero-float-badge--stack"
+                ><i class="bi bi-lightning-charge-fill"></i> Laravel +
+                Flutter</span
+              >
+            </div>
+            <div class="hero-card-body">
+              <p class="hero-card-label">Currently at</p>
+              <h2>Raj Sojitra</h2>
+              <p class="hero-card-role">
+                Full-Stack Web Developer @ TechFirstERP
+              </p>
+              <div class="quick-meta">
+                <span><i class="bi bi-geo-alt"></i> Ahmedabad, Gujarat</span>
+                <span><i class="bi bi-telephone"></i> +91 84692 83448</span>
+                <span
+                  ><i class="bi bi-envelope"></i> rajsojitra52@gmail.com</span
+                >
+              </div>
+              <div class="socials">
+                <a
+                  href="https://github.com/rajsojitra11?tab=repositories"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub"
+                  ><i class="bi bi-github"></i
+                ></a>
+                <a
+                  href="https://www.linkedin.com/in/raj-sojitra-0a96bb2a6?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                  ><i class="bi bi-linkedin"></i
+                ></a>
+                <a
+                  href="https://www.instagram.com/the_raj_patel__01/profilecard/?igsh=MWZ1bXc5azl3dHRzcA=="
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram"
+                  ><i class="bi bi-instagram"></i
+                ></a>
+                <a href="mailto:rajsojitra52@gmail.com" aria-label="Email"
+                  ><i class="bi bi-envelope"></i
+                ></a>
+              </div>
             </div>
           </aside>
         </div>
+        <a
+          class="hero-scroll"
+          href="#about"
+          aria-label="Scroll to about section"
+        >
+          <span class="hero-scroll-mouse"><span></span></span>
+          <span>Scroll down</span>
+        </a>
       </section>
 
       <section class="section" id="about">
         <div class="container two-col reveal">
-          <div>
+          <div class="about-copy">
             <p class="eyebrow">About</p>
             <h2>
               Building practical web solutions with clean architecture and
@@ -149,9 +235,75 @@
               University, Ahmedabad. Bachelor of Computer Application
               (2021-2024), Saurashtra University, Rajkot.
             </p>
+            <div class="about-highlights">
+              <div class="highlight">
+                <span class="highlight-num">8+</span
+                ><span class="highlight-label">Projects Delivered</span>
+              </div>
+              <div class="highlight">
+                <span class="highlight-num">2</span
+                ><span class="highlight-label">Live Products</span>
+              </div>
+              <div class="highlight">
+                <span class="highlight-num">100%</span
+                ><span class="highlight-label">Commitment</span>
+              </div>
+            </div>
           </div>
-          <div class="about-media">
-            <img src="assets/img/img12.jpg" alt="Developer portrait" width="500" height="375" loading="lazy" />
+          <div class="about-visual" aria-hidden="true">
+            <div class="orbit-system">
+              <div class="orbit-glow"></div>
+              <svg class="orbit-lines" viewBox="0 0 420 420" fill="none">
+                <circle cx="210" cy="210" r="185" />
+                <circle cx="210" cy="210" r="128" />
+                <circle cx="210" cy="210" r="72" stroke-dasharray="5 10" />
+                <path
+                  d="M210 25 L210 395 M25 210 L395 210"
+                  stroke-dasharray="4 14"
+                  opacity=".35"
+                />
+              </svg>
+              <div class="orbit-ring orbit-ring--outer">
+                <span class="orbit-node orbit-node--pill" style="--a: 0deg"
+                  ><span class="orbit-node-inner">Laravel</span></span
+                >
+                <span class="orbit-node orbit-node--pill" style="--a: 72deg"
+                  ><span class="orbit-node-inner">PHP</span></span
+                >
+                <span class="orbit-node orbit-node--pill" style="--a: 144deg"
+                  ><span class="orbit-node-inner">Flutter</span></span
+                >
+                <span class="orbit-node orbit-node--pill" style="--a: 216deg"
+                  ><span class="orbit-node-inner">MySQL</span></span
+                >
+                <span class="orbit-node orbit-node--pill" style="--a: 288deg"
+                  ><span class="orbit-node-inner">REST API</span></span
+                >
+              </div>
+              <div class="orbit-ring orbit-ring--inner">
+                <span class="orbit-node" style="--a: 30deg"
+                  ><span class="orbit-node-inner"
+                    ><i class="bi bi-filetype-php"></i></span
+                ></span>
+                <span class="orbit-node" style="--a: 150deg"
+                  ><span class="orbit-node-inner"
+                    ><i class="bi bi-database"></i></span
+                ></span>
+                <span class="orbit-node" style="--a: 270deg"
+                  ><span class="orbit-node-inner"
+                    ><i class="bi bi-braces"></i></span
+                ></span>
+              </div>
+              <div class="orbit-core">
+                <span class="orbit-core-icon"
+                  ><i class="bi bi-code-slash"></i
+                ></span>
+                <span class="orbit-core-label">Full Stack</span>
+              </div>
+              <span class="orbit-float orbit-float--1"></span>
+              <span class="orbit-float orbit-float--2"></span>
+              <span class="orbit-float orbit-float--3"></span>
+            </div>
           </div>
         </div>
       </section>
@@ -160,19 +312,134 @@
         <div class="container reveal">
           <p class="eyebrow">Skills</p>
           <h2>Core technology stack</h2>
-          <div class="chip-grid">
-            <span class="chip">HTML5</span>
-            <span class="chip">CSS3</span>
-            <span class="chip">JavaScript</span>
-            <span class="chip">PHP</span>
-            <span class="chip">Laravel</span>
-            <span class="chip">MySQL</span>
-            <span class="chip">Bootstrap</span>
-            <span class="chip">Flutter</span>
-            <span class="chip">REST APIs</span>
-            <span class="chip">Authentication</span>
-            <span class="chip">Role Management</span>
-            <span class="chip">Debugging and Optimization</span>
+          <p class="section-lead">
+            Tools and technologies I use to build secure, scalable, and
+            high-performance products.
+          </p>
+
+          <div class="stack-showcase">
+            <div class="stack-panel">
+              <div class="stack-panel-head">
+                <span class="stack-panel-icon"
+                  ><i class="bi bi-layers"></i
+                ></span>
+                <div>
+                  <h3>Frontend &amp; Mobile</h3>
+                  <p>Clean, responsive, user-focused interfaces</p>
+                </div>
+              </div>
+              <div class="stack-items">
+                <div class="stack-item" style="--d: 0s">
+                  <span class="stack-item-icon"
+                    ><i class="bi bi-filetype-html"></i></span
+                  ><span class="stack-item-name">HTML5</span
+                  ><span class="stack-item-glow"></span>
+                </div>
+                <div class="stack-item" style="--d: 0.05s">
+                  <span class="stack-item-icon"
+                    ><i class="bi bi-filetype-css"></i></span
+                  ><span class="stack-item-name">CSS3</span
+                  ><span class="stack-item-glow"></span>
+                </div>
+                <div class="stack-item" style="--d: 0.1s">
+                  <span class="stack-item-icon"
+                    ><i class="bi bi-filetype-js"></i></span
+                  ><span class="stack-item-name">JavaScript</span
+                  ><span class="stack-item-glow"></span>
+                </div>
+                <div class="stack-item" style="--d: 0.15s">
+                  <span class="stack-item-icon"
+                    ><i class="bi bi-bootstrap"></i></span
+                  ><span class="stack-item-name">Bootstrap</span
+                  ><span class="stack-item-glow"></span>
+                </div>
+                <div class="stack-item" style="--d: 0.2s">
+                  <span class="stack-item-icon"
+                    ><i class="bi bi-phone"></i></span
+                  ><span class="stack-item-name">Flutter</span
+                  ><span class="stack-item-glow"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="stack-panel">
+              <div class="stack-panel-head">
+                <span class="stack-panel-icon"
+                  ><i class="bi bi-braces"></i
+                ></span>
+                <div>
+                  <h3>Backend &amp; Database</h3>
+                  <p>Reliable APIs and scalable server-side systems</p>
+                </div>
+              </div>
+              <div class="stack-items">
+                <div class="stack-item" style="--d: 0.05s">
+                  <span class="stack-item-icon"
+                    ><i class="bi bi-filetype-php"></i></span
+                  ><span class="stack-item-name">PHP</span
+                  ><span class="stack-item-glow"></span>
+                </div>
+                <div class="stack-item" style="--d: 0.1s">
+                  <span class="stack-item-icon"
+                    ><i class="bi bi-code-square"></i></span
+                  ><span class="stack-item-name">Laravel</span
+                  ><span class="stack-item-glow"></span>
+                </div>
+                <div class="stack-item" style="--d: 0.15s">
+                  <span class="stack-item-icon"
+                    ><i class="bi bi-database"></i></span
+                  ><span class="stack-item-name">MySQL</span
+                  ><span class="stack-item-glow"></span>
+                </div>
+                <div class="stack-item" style="--d: 0.2s">
+                  <span class="stack-item-icon"
+                    ><i class="bi bi-braces-asterisk"></i></span
+                  ><span class="stack-item-name">REST APIs</span
+                  ><span class="stack-item-glow"></span>
+                </div>
+                <div class="stack-item" style="--d: 0.25s">
+                  <span class="stack-item-icon"
+                    ><i class="bi bi-shield-lock"></i></span
+                  ><span class="stack-item-name">Authentication</span
+                  ><span class="stack-item-glow"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="stack-panel">
+              <div class="stack-panel-head">
+                <span class="stack-panel-icon"><i class="bi bi-gear"></i></span>
+                <div>
+                  <h3>Practices &amp; Strengths</h3>
+                  <p>Built for maintainability and real-world delivery</p>
+                </div>
+              </div>
+              <div class="stack-items">
+                <div class="stack-item" style="--d: 0.1s">
+                  <span class="stack-item-icon"
+                    ><i class="bi bi-people"></i></span
+                  ><span class="stack-item-name">Role Management</span
+                  ><span class="stack-item-glow"></span>
+                </div>
+                <div class="stack-item" style="--d: 0.15s">
+                  <span class="stack-item-icon"><i class="bi bi-bug"></i></span
+                  ><span class="stack-item-name">Debugging</span
+                  ><span class="stack-item-glow"></span>
+                </div>
+                <div class="stack-item" style="--d: 0.2s">
+                  <span class="stack-item-icon"
+                    ><i class="bi bi-lightning-charge"></i></span
+                  ><span class="stack-item-name">Optimization</span
+                  ><span class="stack-item-glow"></span>
+                </div>
+                <div class="stack-item" style="--d: 0.25s">
+                  <span class="stack-item-icon"
+                    ><i class="bi bi-diagram-3"></i></span
+                  ><span class="stack-item-name">Clean Architecture</span
+                  ><span class="stack-item-glow"></span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -180,58 +447,56 @@
       <section class="section" id="experience">
         <div class="container reveal">
           <p class="eyebrow">Experience</p>
-          <h2>Professional timeline</h2>
+          <h2>Professional experience</h2>
           <div class="timeline">
+            <article class="timeline-item">
+              <div class="timeline-head">
+                <h3>Full-Stack Web Developer | TechFirstERP Pvt. Ltd.</h3>
+                <span>May 2026 - Present</span>
+              </div>
+              <p class="timeline-meta">Rajkot, Gujarat</p>
+              <ul>
+                <li>
+                  Build and maintain ERP and CRM web applications that support
+                  efficient business operations.
+                </li>
+                <li>
+                  Develop and enhance Solar ERP and CRM product modules with a
+                  focus on scalability, performance, and usability.
+                </li>
+                <li>
+                  Deliver end-to-end features across frontend and backend,
+                  ensuring reliable and production-ready releases.
+                </li>
+              </ul>
+            </article>
             <article class="timeline-item">
               <div class="timeline-head">
                 <h3>Backend Developer Intern | Rainstream Technology</h3>
                 <span>Nov 2025 - Apr 2026</span>
               </div>
-              <p>Ahmedabad, Gujarat</p>
+              <p class="timeline-meta">Ahmedabad, Gujarat</p>
               <ul>
                 <li>
-                  Built and maintained scalable web applications using PHP
-                  (Laravel).
+                  Developed scalable Laravel web applications and RESTful APIs
+                  for core business modules.
                 </li>
                 <li>
-                  Contributed to a custom ERP Company Portal for internal
-                  business operations.
+                  Contributed to a custom ERP portal for projects, users,
+                  attendance, tasks, and financial operations.
                 </li>
                 <li>
-                  Designed and developed RESTful APIs and backend logic for
-                  projects, users, attendance, tasks, and financial tracking.
+                  Optimized MySQL schemas and queries to improve application
+                  performance and data integrity.
                 </li>
                 <li>
-                  Built and optimized MySQL schemas and queries for performance
-                  and data integrity.
+                  Built backend architecture for U-Matter, an Australian live
+                  platform, including geofencing-based review validation and
+                  real-time rating aggregation.
                 </li>
                 <li>
-                  Integrated backend services with dashboards to support
-                  real-time analytics and reporting.
-                </li>
-                <li>
-                  Followed clean architecture, modular coding practices, and an
-                  API-first approach.
-                </li>
-                <li>
-                  Worked on U-Matter, an Australian live project complete
-                  backend architecture.
-                </li>
-                <li>
-                  Implemented advanced facility search and multi-criteria
-                  filtering with intuitive heart-based rating visualization.
-                </li>
-                <li>
-                  Integrated the Flutter app with Laravel APIs for seamless
-                  end-to-end rating workflows.
-                </li>
-                <li>
-                  Built geofencing-based on-site review validation and a
-                  real-time weighted rating aggregation engine.
-                </li>
-                <li>
-                  Applied AI-assisted development (vibe coding) to speed
-                  delivery and improve implementation accuracy.
+                  Integrated Flutter app workflows with Laravel APIs to deliver
+                  seamless end-to-end functionality.
                 </li>
               </ul>
             </article>
@@ -242,49 +507,79 @@
       <section class="section" id="services">
         <div class="container reveal">
           <p class="eyebrow">Services</p>
-          <h2>How I can help</h2>
-          <div class="card-grid">
-            <article class="card">
-              <h3>Full-Stack Development</h3>
+          <h2>Solutions built for real business impact</h2>
+          <p class="section-lead">
+            From product planning to deployment, I deliver modern, scalable, and
+            maintainable digital solutions.
+          </p>
+          <div class="card-grid services-grid">
+            <article class="card service-card">
+              <div class="service-icon"><i class="bi bi-layers"></i></div>
+              <h3>Full-Stack Web Development</h3>
               <p>
-                End-to-end web application delivery from UI to backend and
-                database.
+                End-to-end web applications built with clean architecture,
+                secure workflows, and scalable foundations.
               </p>
+              <div class="service-tags">
+                <span>Web Apps</span><span>Scalable</span>
+              </div>
             </article>
-            <article class="card">
-              <h3>Laravel and PHP Backend</h3>
+            <article class="card service-card">
+              <div class="service-icon"><i class="bi bi-diagram-3"></i></div>
+              <h3>ERP &amp; CRM Solutions</h3>
               <p>
-                Business logic, API design, authentication, and secure
-                server-side architecture.
+                Custom ERP/CRM modules that streamline operations, automate
+                processes, and improve business visibility.
               </p>
+              <div class="service-tags"><span>ERP</span><span>CRM</span></div>
             </article>
-            <article class="card">
-              <h3>MySQL Database Design</h3>
+            <article class="card service-card">
+              <div class="service-icon">
+                <i class="bi bi-braces-asterisk"></i>
+              </div>
+              <h3>Laravel Backend &amp; APIs</h3>
               <p>
-                Normalized schemas, efficient queries, and performance tuning
-                for growth.
+                Robust Laravel backends, RESTful APIs, authentication, and
+                role-based access built for reliability.
               </p>
+              <div class="service-tags">
+                <span>Laravel</span><span>REST API</span>
+              </div>
             </article>
-            <article class="card">
-              <h3>Flutter Application Development</h3>
+            <article class="card service-card">
+              <div class="service-icon"><i class="bi bi-phone"></i></div>
+              <h3>Flutter App Development</h3>
               <p>
-                Cross-platform Flutter applications integrated with secure
-                backend APIs and real-time business workflows.
+                Cross-platform mobile apps integrated with secure APIs and
+                real-time business workflows.
               </p>
+              <div class="service-tags">
+                <span>Flutter</span><span>Mobile</span>
+              </div>
             </article>
-            <article class="card">
-              <h3>Responsive Frontend UI</h3>
+            <article class="card service-card">
+              <div class="service-icon">
+                <i class="bi bi-database-check"></i>
+              </div>
+              <h3>Database Design &amp; Optimization</h3>
               <p>
-                Clean, mobile-first interfaces for consistent usability across
-                devices.
+                Efficient MySQL schemas, query tuning, and data structures
+                designed for performance and growth.
               </p>
+              <div class="service-tags">
+                <span>MySQL</span><span>Performance</span>
+              </div>
             </article>
-            <article class="card">
-              <h3>Bug Fixing and Optimization</h3>
+            <article class="card service-card">
+              <div class="service-icon"><i class="bi bi-speedometer2"></i></div>
+              <h3>UI, Optimization &amp; Support</h3>
               <p>
-                Debugging, refactoring, and targeted improvements to increase
-                stability.
+                Modern responsive interfaces, bug fixing, and performance
+                improvements to keep products stable.
               </p>
+              <div class="service-tags">
+                <span>UI/UX</span><span>Optimization</span>
+              </div>
             </article>
           </div>
         </div>
@@ -292,336 +587,285 @@
 
       <section class="section" id="projects">
         <div class="container reveal">
-          <p class="eyebrow">Projects</p>
-          <h2>Highlighted platforms</h2>
-        <div class="projects-rail-wrap">
-          <div
-            class="projects-rail"
-            id="projectsRail"
-            tabindex="0"
-            role="region"
-            aria-label="Project showcase, scroll horizontally to see all projects"
-          >
-            <div class="projects-track" id="projectsTrack">
-              <div class="projects-set" id="projectsSet">
-            <article class="project">
-              <img
-                src="assets/img/projects/ERP.png"
-                alt="Company Portal ERP System"
-                width="1536" height="1024" loading="lazy"
-              />
-              <div>
-                <h3>Company Portal - Custom ERP System</h3>
-                <p>
-                  <strong>Tech Stack:</strong> Laravel (PHP), MySQL, REST APIs
-                </p>
-                <p>
-                  A centralized ERP platform for internal operations across
-                  employee management, project tracking, attendance, task
-                  workflows, and financial operations through an interactive
-                  dashboard.
-                </p>
-                <details class="project-details">
-                  <summary>View details</summary>
-                  <p><strong>Key Functionalities</strong></p>
-                  <ul>
-                    <li>
-                      Dashboard and reporting for projects, clients, users, and
-                      billable/non-billable hours.
-                    </li>
-                    <li>
-                      User and role management with access permission controls.
-                    </li>
-                    <li>
-                      Project lifecycle creation, assignment, and progress
-                      tracking.
-                    </li>
-                    <li>Attendance and resource management workflows.</li>
-                    <li>Invoice generation and financial record tracking.</li>
-                    <li>
-                      Task assignment, monitoring, document storage, and
-                      activity logs.
-                    </li>
-                  </ul>
-                  <p><strong>My Contribution</strong></p>
-                  <ul>
-                    <li>
-                      Developed backend APIs and business logic for all core ERP
-                      modules.
-                    </li>
-                    <li>
-                      Designed database relationships, normalization strategy,
-                      and schema structure.
-                    </li>
-                    <li>
-                      Optimized dashboard queries for better response
-                      performance.
-                    </li>
-                    <li>
-                      Implemented secure authentication and RBAC authorization
-                      flows.
-                    </li>
-                  </ul>
-                </details>
-              </div>
-            </article>
-            <article class="project">
-              <img
-                src="assets/img/projects/u-matter.png"
-                alt="U-Matter Aged Care Experience Rating Platform"
-                width="1408" height="768" loading="lazy"
-              />
-              <div>
-                <h3>U-Matter - Aged Care Rating Platform (Australia)</h3>
-                <p>
-                  <strong>Tech Stack:</strong> Flutter, Laravel, MySQL,
-                  Firebase, Google Maps API
-                </p>
-                <p>
-                  A mobile-first aged care feedback platform with admin and
-                  public web portal, enabling location-verified reviews using
-                  geofencing and live tracking, with transparent aggregated
-                  ratings and insights.
-                </p>
-                <details class="project-details">
-                  <summary>View details</summary>
-                  <p><strong>Key Functionalities</strong></p>
-                  <ul>
-                    <li>
-                      Multi-role system for Staff, Providers, and Family
-                      members.
-                    </li>
-                    <li>
-                      Structured weighted rating engine with dynamic
-                      aggregation.
-                    </li>
-                    <li>
-                      Geofencing validation to ensure on-site review
-                      submissions.
-                    </li>
-                    <li>
-                      Public map interface with heart-based facility rating
-                      visualization.
-                    </li>
-                    <li>
-                      Advanced facility search and filtering by state, location,
-                      and rating criteria.
-                    </li>
-                    <li>
-                      Admin panel for facilities, users, reviews, and activity
-                      control.
-                    </li>
-                    <li>
-                      Provider subscription workflow for analytics access.
-                    </li>
-                    <li>
-                      OTP-based Firebase authentication with push and email
-                      notifications.
-                    </li>
-                  </ul>
-                  <p><strong>My Contribution</strong></p>
-                  <ul>
-                    <li>
-                      Independently designed full system architecture: mobile
-                      app, web portal, and backend.
-                    </li>
-                    <li>
-                      Built all Laravel APIs, database schema, and core business
-                      logic.
-                    </li>
-                    <li>
-                      Developed admin panel and public portal with Google Maps
-                      integration.
-                    </li>
-                    <li>
-                      Implemented facility search, filtering, and heart-icon
-                      rating visualization.
-                    </li>
-                    <li>
-                      Integrated Flutter application with backend services and
-                      rating workflows.
-                    </li>
-                    <li>
-                      Built geofencing validation and real-time rating
-                      aggregation engine.
-                    </li>
-                    <li>
-                      Used AI-assisted (vibe coding) practices to accelerate
-                      delivery and quality.
-                    </li>
-                  </ul>
-                  <p>
-                    <a
-                      href="https://github.com/rajsojitra11/U-matter"
-                      target="_blank"
-                      rel="noopener"
-                      >View GitHub Repository</a
-                    >
-                  </p>
-                </details>
-              </div>
-            </article>
-            <article class="project">
-              <img
-                src="assets/img/projects/img.png"
-                alt="MyShop inventory and billing platform"
-                width="1919" height="866" loading="lazy"
-              />
-              <div>
-                <h3>MyShop - Inventory and Billing Management Platform</h3>
-                <p>
-                  <strong>Tech Stack:</strong> Laravel 11, PHP 8.2, MySQL,
-                  Bootstrap/AdminLTE, Tailwind, Vite
-                </p>
-                <p>
-                  A role-based business management platform with separate admin,
-                  customer, and supplier flows for stock operations, billing,
-                  and daily financial tracking.
-                </p>
-                <details class="project-details">
-                  <summary>View details</summary>
-                  <p><strong>Key Functionalities</strong></p>
-                  <ul>
-                    <li>
-                      Multi-login system for Admin, Customer, and Supplier with
-                      dedicated dashboards.
-                    </li>
-                    <li>
-                      Product and supplier stock management with CRUD workflows.
-                    </li>
-                    <li>
-                      Invoice generation with itemized products and customer
-                      history.
-                    </li>
-                    <li>
-                      PDF invoice export using DOMPDF and WhatsApp sharing flow.
-                    </li>
-                    <li>
-                      Income and expense management for operational accounting.
-                    </li>
-                    <li>
-                      OTP-based forgot password flow for admin, customer, and
-                      supplier accounts.
-                    </li>
-                  </ul>
-                  <p><strong>My Contribution</strong></p>
-                  <ul>
-                    <li>
-                      Designed and developed the complete backend architecture
-                      and business logic modules.
-                    </li>
-                    <li>
-                      Built relational database schema and optimized data access
-                      for inventory and invoice flows.
-                    </li>
-                    <li>
-                      Implemented role-based authentication and secure password
-                      recovery workflows.
-                    </li>
-                    <li>
-                      Delivered admin-side financial reporting and invoicing
-                      operations end-to-end.
-                    </li>
-                  </ul>
-                  <p>
-                    <a
-                      href="https://github.com/rajsojitra11/myshop"
-                      target="_blank"
-                      rel="noopener"
-                      >View GitHub Repository</a
-                    >
-                  </p>
-                </details>
-              </div>
-            </article>
-            <article class="project">
-              <img
-                src="assets/img/projects/farm.png"
-                alt="Kishan Diary farm bookkeeping platform"
-                width="1536" height="1024" loading="lazy"
-              />
-              <div>
-                <h3>Kishan Diary - Smart Agriculture Management System</h3>
-                <p>
-                  <strong>Tech Stack:</strong> Flutter (Dart), Laravel 12, PHP
-                  8.2, MySQL, REST API
-                </p>
-                <p>
-                  A full-stack agriculture management platform with separate
-                  Farmer and Agro Center flows for daily records, billing, and
-                  operational reporting.
-                </p>
-                <details class="project-details">
-                  <summary>View details</summary>
-                  <p><strong>Key Functionalities</strong></p>
-                  <ul>
-                    <li>
-                      Role-based login and account flows for Farmer and Agro
-                      Center users.
-                    </li>
-                    <li>
-                      Land-wise bookkeeping for income, expense, crop, labor,
-                      and upad entries.
-                    </li>
-                    <li>
-                      Agro Center module for farmer contact management and bill
-                      lifecycle tracking.
-                    </li>
-                    <li>
-                      Bill management with payment status and image upload
-                      support.
-                    </li>
-                    <li>
-                      Dashboard and report APIs for farm and agro operations.
-                    </li>
-                    <li>
-                      Bilingual app experience (English and Gujarati) with
-                      localized UI strings.
-                    </li>
-                    <li>
-                      PDF export and sharing for current page and full data
-                      reports.
-                    </li>
-                  </ul>
-                  <p><strong>My Contribution</strong></p>
-                  <ul>
-                    <li>
-                      Developed complete Flutter frontend flows and integrated
-                      them with Laravel REST APIs.
-                    </li>
-                    <li>
-                      Built and maintained backend API modules for auth,
-                      dashboard, reports, and role-specific operations.
-                    </li>
-                    <li>
-                      Designed relational data models for land records, bills,
-                      and agro farmer contacts.
-                    </li>
-                    <li>
-                      Implemented multilingual UX and PDF reporting workflows
-                      for practical day-to-day field usage.
-                    </li>
-                  </ul>
-                  <p>
-                    <a
-                      href="https://github.com/rajsojitra11/kishan_diary"
-                      target="_blank"
-                      rel="noopener"
-                      >View GitHub Repository</a
-                    >
-                  </p>
-                </details>
-              </div>
-            </article>
-              </div>
+          <div class="section-head section-head--row">
+            <div>
+              <p class="eyebrow">Projects</p>
+              <h2>Selected work &amp; products</h2>
+              <p class="section-lead">
+                Real-world products and business solutions built across ERP,
+                CRM, mobile, and web platforms.
+              </p>
             </div>
+          </div>
 
-            <div class="rail-hint">
-              <span class="rail-progress" aria-hidden="true"
-                ><span id="railProgress"></span
-              ></span>
-              <span class="rail-hint-text">Drag or scroll to explore</span>
-            </div>
+          <div class="project-filters" aria-label="Project filters">
+            <button
+              class="filter-btn active"
+              data-filter="all"
+              type="button"
+              aria-pressed="true"
+            >
+              All
+            </button>
+            <button
+              class="filter-btn"
+              data-filter="erp"
+              type="button"
+              aria-pressed="false"
+            >
+              ERP / CRM
+            </button>
+            <button
+              class="filter-btn"
+              data-filter="mobile"
+              type="button"
+              aria-pressed="false"
+            >
+              Mobile Apps
+            </button>
+            <button
+              class="filter-btn"
+              data-filter="web"
+              type="button"
+              aria-pressed="false"
+            >
+              Web Solutions
+            </button>
+          </div>
+
+          <div class="projects-grid" id="projectsGrid">
+            <article class="project-card" data-category="erp">
+              <div class="project-media project-media--cover">
+                <div class="project-cover project-cover--solar">
+                  <div class="project-cover-icon">
+                    <i class="bi bi-sun"></i>
+                  </div>
+                  <div class="project-cover-mock">
+                    <span></span><span></span><span></span>
+                    <div class="mock-bars">
+                      <i style="height: 35%"></i><i style="height: 65%"></i
+                      ><i style="height: 48%"></i><i style="height: 85%"></i
+                      ><i style="height: 58%"></i>
+                    </div>
+                  </div>
+                </div>
+                <span class="project-badge">Company Product</span>
+              </div>
+              <div class="project-body">
+                <p class="project-type">TechFirstERP Pvt. Ltd.</p>
+                <h3>Solar ERP &amp; CRM</h3>
+                <p class="project-desc">
+                  A Solar ERP and CRM product built to manage leads, sales,
+                  operations, and customer workflows for solar businesses.
+                </p>
+                <div class="project-tags">
+                  <span>Solar ERP</span><span>CRM</span><span>Web App</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card" data-category="erp web mobile">
+              <div class="project-media project-media--cover">
+                <div class="project-cover project-cover--crm">
+                  <div class="project-cover-icon">
+                    <i class="bi bi-people"></i>
+                  </div>
+                  <div class="project-cover-mock project-cover-mock--split">
+                    <div class="mock-panel">
+                      <span></span><span></span><span></span>
+                    </div>
+                    <div class="mock-panel">
+                      <span></span><span></span><span></span>
+                    </div>
+                  </div>
+                </div>
+                <span class="project-badge">Web + App</span>
+              </div>
+              <div class="project-body">
+                <p class="project-type">CRM Solution</p>
+                <h3>App &amp; Web CRM</h3>
+                <p class="project-desc">
+                  A unified CRM solution across web and mobile for lead
+                  tracking, follow-ups, and customer relationship management.
+                </p>
+                <div class="project-tags">
+                  <span>CRM</span><span>Web</span><span>Mobile</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card" data-category="web mobile">
+              <div class="project-media project-media--cover">
+                <div class="project-cover project-cover--pg">
+                  <div class="project-cover-icon">
+                    <i class="bi bi-buildings"></i>
+                  </div>
+                  <div class="project-cover-mock">
+                    <span></span><span></span><span></span>
+                    <div class="mock-cards"><b></b><b></b><b></b></div>
+                  </div>
+                </div>
+                <span class="project-badge">Management System</span>
+              </div>
+              <div class="project-body">
+                <p class="project-type">Property Management</p>
+                <h3>PG Management System</h3>
+                <p class="project-desc">
+                  A complete PG management platform for room allocation, tenant
+                  records, rent tracking, and day-to-day operations.
+                </p>
+                <div class="project-tags">
+                  <span>PG Management</span><span>Web/App</span
+                  ><span>Operations</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card" data-category="web">
+              <div class="project-media project-media--cover">
+                <div class="project-cover project-cover--biz">
+                  <div class="project-cover-icon">
+                    <i class="bi bi-window-stack"></i>
+                  </div>
+                  <div class="project-cover-mock">
+                    <span></span><span></span>
+                    <div class="mock-web">
+                      <b class="hero-b"></b><b></b><b></b>
+                    </div>
+                  </div>
+                </div>
+                <span class="project-badge">Custom Solutions</span>
+              </div>
+              <div class="project-body">
+                <p class="project-type">Web Development</p>
+                <h3>Dynamic Business Websites</h3>
+                <p class="project-desc">
+                  All types of custom dynamic business websites with admin
+                  panels, content management, and conversion-focused
+                  experiences.
+                </p>
+                <div class="project-tags">
+                  <span>Dynamic Website</span><span>Admin Panel</span
+                  ><span>CMS</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card" data-category="erp web">
+              <div class="project-media project-media--cover">
+                <div class="project-cover project-cover--erp">
+                  <div class="project-cover-icon">
+                    <i class="bi bi-building-gear"></i>
+                  </div>
+                  <div class="project-cover-mock">
+                    <span></span><span></span><span></span>
+                    <div class="mock-bars">
+                      <i style="height: 40%"></i><i style="height: 72%"></i
+                      ><i style="height: 55%"></i><i style="height: 90%"></i
+                      ><i style="height: 62%"></i>
+                    </div>
+                  </div>
+                </div>
+                <span class="project-badge">ERP Platform</span>
+              </div>
+              <div class="project-body">
+                <p class="project-type">Enterprise System</p>
+                <h3>Company Portal - Custom ERP System</h3>
+                <p class="project-desc">
+                  A centralized ERP platform for managing projects, teams,
+                  attendance, and financial operations from one dashboard.
+                </p>
+                <div class="project-tags">
+                  <span>Laravel</span><span>MySQL</span><span>REST API</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card" data-category="mobile web">
+              <div class="project-media project-media--cover">
+                <div class="project-cover project-cover--umatter">
+                  <div class="project-cover-icon">
+                    <i class="bi bi-heart-pulse"></i>
+                  </div>
+                  <div class="project-cover-mock project-cover-mock--split">
+                    <div class="mock-panel">
+                      <span></span><span></span><span></span>
+                    </div>
+                    <div class="mock-panel">
+                      <span></span><span></span><span></span>
+                    </div>
+                  </div>
+                </div>
+                <span class="project-badge">Live Product</span>
+              </div>
+              <div class="project-body">
+                <p class="project-type">HealthTech / Australia</p>
+                <h3>U-Matter - Aged Care Rating Platform</h3>
+                <p class="project-desc">
+                  A live aged care rating platform with verified reviews,
+                  transparent ratings, and a public insights portal.
+                </p>
+                <div class="project-tags">
+                  <span>Flutter</span><span>Laravel</span
+                  ><span>Google Maps</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card" data-category="web">
+              <div class="project-media project-media--cover">
+                <div class="project-cover project-cover--shop">
+                  <div class="project-cover-icon">
+                    <i class="bi bi-shop"></i>
+                  </div>
+                  <div class="project-cover-mock">
+                    <span></span><span></span><span></span>
+                    <div class="mock-cards"><b></b><b></b><b></b></div>
+                  </div>
+                </div>
+                <span class="project-badge">Business Platform</span>
+              </div>
+              <div class="project-body">
+                <p class="project-type">Inventory &amp; Billing</p>
+                <h3>MyShop - Inventory &amp; Billing Platform</h3>
+                <p class="project-desc">
+                  A role-based platform for inventory, invoicing, and day-to-day
+                  business finance management.
+                </p>
+                <div class="project-tags">
+                  <span>Laravel 11</span><span>MySQL</span><span>AdminLTE</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card" data-category="mobile web">
+              <div class="project-media project-media--cover">
+                <div class="project-cover project-cover--farm">
+                  <div class="project-cover-icon">
+                    <i class="bi bi-flower1"></i>
+                  </div>
+                  <div class="project-cover-mock">
+                    <span></span><span></span>
+                    <div class="mock-web">
+                      <b class="hero-b"></b><b></b><b></b>
+                    </div>
+                  </div>
+                </div>
+                <span class="project-badge">AgriTech</span>
+              </div>
+              <div class="project-body">
+                <p class="project-type">Agriculture Management</p>
+                <h3>Kishan Diary - Smart Agriculture System</h3>
+                <p class="project-desc">
+                  A smart agriculture platform for farm records, billing, and
+                  reports with web and mobile support.
+                </p>
+                <div class="project-tags">
+                  <span>Flutter</span><span>Laravel 12</span
+                  ><span>REST API</span>
+                </div>
+              </div>
+            </article>
           </div>
         </div>
       </section>
@@ -644,7 +888,13 @@
             data-script-url="https://script.google.com/macros/s/AKfycbyzcbYN6SpAjal1LKCV3coLaXw6aQOkWt_gNVpLOjthZZVn0WTbSPo8U8ubatJCATQUKw/exec"
           >
             <label for="name">Name</label>
-            <input id="name" name="name" type="text" placeholder="Your full name" required />
+            <input
+              id="name"
+              name="name"
+              type="text"
+              placeholder="Your full name"
+              required
+            />
 
             <label for="email">Email</label>
             <input

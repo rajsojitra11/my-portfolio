@@ -4,20 +4,37 @@
   const navLinks = nav ? nav.querySelectorAll("a") : [];
 
   if (menuToggle && nav) {
+    const closeNav = () => {
+      nav.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation");
+      menuToggle.innerHTML = '<i class="bi bi-list"></i>';
+    };
+
     menuToggle.addEventListener("click", () => {
       const isOpen = nav.classList.toggle("open");
       menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
       menuToggle.innerHTML = isOpen
         ? '<i class="bi bi-x-lg"></i>'
         : '<i class="bi bi-list"></i>';
     });
 
     navLinks.forEach((link) => {
-      link.addEventListener("click", () => {
-        nav.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.innerHTML = '<i class="bi bi-list"></i>';
-      });
+      link.addEventListener("click", closeNav);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && nav.classList.contains("open")) {
+        closeNav();
+        menuToggle.focus();
+      }
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!nav.classList.contains("open")) return;
+      if (nav.contains(e.target) || menuToggle.contains(e.target)) return;
+      closeNav();
     });
   }
 
@@ -109,10 +126,52 @@
           obs.unobserve(entry.target);
         });
       },
-      { threshold: 0.15 },
+      { threshold: 0.15, rootMargin: "0px 0px -8% 0px" },
     );
 
-    reveals.forEach((item) => observer.observe(item));
+    reveals.forEach((item, idx) => {
+      item.style.setProperty("--reveal-delay", `${Math.min(idx * 0.04, 0.2)}s`);
+      observer.observe(item);
+    });
+  }
+
+  // Stagger children inside reveal sections
+  document.querySelectorAll(".reveal .card, .reveal  .reveal .timeline-item, .reveal .hero-stat, .reveal .highlight, .reveal .project-card, .reveal .stack-item, .reveal .stack-panel").forEach((el) => {
+    const parent = el.parentElement;
+    if (!parent) return;
+    const siblings = [...parent.children].filter((c) => c.matches(".card,.timeline-item,.hero-stat,.highlight,.project-card,.stack-item,.stack-panel"));
+    const index = Math.max(0, siblings.indexOf(el));
+    el.style.setProperty("--stagger", `${(index % 8) * 0.07}s`);
+  });
+
+  // Subtle tilt on hover for project/service cards (pointer devices)
+  const canTilt = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (canTilt && !reduceMotion) {
+    document.querySelectorAll(".project-card, .service-card").forEach((card) => {
+      let raf = 0;
+      const onMove = (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width;
+        const y = (e.clientY - r.top) / r.height;
+        const rx = (0.5 - y) * 6;
+        const ry = (x - 0.5) * 6;
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => {
+          card.style.transition = "transform 0.12s ease-out, box-shadow 0.35s ease, border-color 0.35s ease";
+          card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-8px) scale(1.01)`;
+        });
+      };
+      const reset = () => {
+        cancelAnimationFrame(raf);
+        card.style.transition = "transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease";
+        card.style.transform = "";
+        setTimeout(() => { if (!card.matches(":hover")) card.style.transition = ""; }, 460);
+      };
+      card.addEventListener("pointermove", onMove);
+      card.addEventListener("pointerleave", reset);
+      card.addEventListener("blur", reset);
+    });
   }
 
   const year = document.getElementById("year");
@@ -170,93 +229,229 @@
     });
   }
 
-  initProjectRail();
+  initProjectFilters();
   initStarWarp();
 })();
 
-function initProjectRail() {
-  const rail = document.getElementById("projectsRail");
-  const track = document.getElementById("projectsTrack");
-  const set = document.getElementById("projectsSet");
-  if (!rail || !track || !set) return;
+function initProjectFilters() {
+  const buttons = [...document.querySelectorAll(".filter-btn[data-filter]")];
+  const cards = [...document.querySelectorAll(".project-card[data-category]")];
+  if (!buttons.length || !cards.length) return;
 
-  const bar = document.getElementById("railProgress");
-  const reduceMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  ).matches;
+  const apply = (filter) => {
+    let shown = 0;
+    cards.forEach((card) => {
+      const cats = (card.dataset.category || "").split(/\s+/);
+      const show = filter === "all" || cats.includes(filter);
+      card.classList.toggle("is-hidden", !show);
+      card.classList.remove("filter-show");
+      if (show) {
+        card.style.animationDelay = `${shown * 0.05}s`;
+        // restart animation
+        void card.offsetWidth;
+        card.classList.add("filter-show");
+        shown += 1;
+      } else {
+        card.style.animationDelay = "";
+      }
+    });
+  };
 
-  const SPEED = 34;
-  const DRAG_THRESHOLD = 6;
-  const RESUME_DELAY = 1400;
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const filter = btn.dataset.filter || "all";
+      buttons.forEach((b) => {
+        const isActive = b === btn;
+        b.classList.toggle("active", isActive);
+        b.setAttribute("aria-pressed", String(isActive));
+      });
+      apply(filter);
+    });
+  });
+}
 
-  let period = 0;
-  let pos = 0;
-  let last = 0;
+function initStarWarp() {
+  const canvas = document.getElementById("bgCanvas");
+  if (!canvas) return;
+
+  const ctx = canvas.getContext("2d", { alpha: true });
+  if (!ctx) return;
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const MAX_DPR = 1.5;
+  const LINK_DIST = 140;
+  const POINTER_RADIUS = 180;
+  const COLORS = [
+    [99, 239, 216],
+    [114, 179, 255],
+    [170, 210, 255],
+  ];
+
+  let width = 0;
+  let height = 0;
+  let particles = [];
   let frame = 0;
   let running = false;
-  let maxScroll = 0;
-  let resumeAt = 0;
-  let dragId = null;
-  let dragFromX = 0;
-  let dragFromPos = 0;
-  let dragged = false;
-  let lastW = -1;
-  let lastP = -1;
+  let last = 0;
+  const pointer = { x: 0, y: 0, active: false };
 
-  const measure = () => {
-    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-    period = set.getBoundingClientRect().width + gap;
-    maxScroll = Math.max(0, rail.scrollWidth - rail.clientWidth);
+  const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
+  const rand = (a, b) => a + Math.random() * (b - a);
+
+  const particleCount = () => {
+    const area = width * height;
+    return Math.round(clamp(area / 9000, 55, 140));
   };
 
-  const wrap = (v) => {
-    if (period <= 0) return 0;
-    const m = v % period;
-    return m > 0 ? m - period : m;
+  const makeParticle = () => {
+    const c = COLORS[Math.floor(Math.random() * COLORS.length)];
+    const speed = rand(0.15, 0.45);
+    const angle = Math.random() * Math.PI * 2;
+    return {
+      x: Math.random() * width,
+      y: Math.random() * height,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      r: rand(1.1, 2.4),
+      a: rand(0.35, 0.85),
+      c,
+      tw: rand(0.4, 1.2),
+      ph: Math.random() * Math.PI * 2,
+    };
   };
 
-  const apply = () => {
-    track.style.transform = `translate3d(${pos}px, 0, 0)`;
+  const build = () => {
+    particles = Array.from({ length: particleCount() }, makeParticle);
   };
 
-  const isPaused = () =>
-    rail.matches(":hover") ||
-    rail.matches(":focus-within") ||
-    set.querySelector("details[open]") !== null ||
-    dragId !== null ||
-    rail.dataset.blocked === "true";
+  const resize = () => {
+    width = window.innerWidth;
+    height = window.innerHeight;
+    const dpr = clamp(window.devicePixelRatio || 1, 1, MAX_DPR);
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    build();
+  };
 
-  const paint = () => {
-    if (!bar) return;
-    const looping = rail.classList.contains("is-crawling");
-    let ratio;
-    let visible;
-    if (looping) {
-      ratio = period > 0 ? -pos / period : 0;
-      visible = period > 0 ? Math.min(1, rail.clientWidth / period) : 0.25;
-    } else {
-      ratio = maxScroll > 0 ? rail.scrollLeft / maxScroll : 0;
-      visible = rail.scrollWidth > 0 ? rail.clientWidth / rail.scrollWidth : 0.25;
+  const drawStatic = () => {
+    ctx.clearRect(0, 0, width, height);
+    for (let i = 0; i < particles.length; i += 1) {
+      const p = particles[i];
+      ctx.fillStyle = `rgba(${p.c[0]},${p.c[1]},${p.c[2]},${p.a.toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
     }
-    const w = Math.max(12, Math.min(100, visible * 100));
-    const p = ratio.toFixed(4);
-    if (w === lastW && p === lastP) return;
-    lastW = w;
-    lastP = p;
-    bar.style.setProperty("--rail-progress", `${w}%`);
-    bar.style.setProperty("--rail-pos", p);
   };
 
   const step = (now) => {
-    const dt = last ? Math.min((now - last) / 1000, 0.05) : 0;
+    const dt = last ? Math.min((now - last) / 16.666, 2.2) : 1;
     last = now;
+    const t = now * 0.001;
 
-    if (!isPaused() && now >= resumeAt && period > 0) {
-      pos = wrap(pos - SPEED * dt);
-      apply();
+    ctx.clearRect(0, 0, width, height);
+
+    for (let i = 0; i < particles.length; i += 1) {
+      const p = particles[i];
+
+      // gentle drift + soft pointer repulsion
+      if (pointer.active) {
+        const dx = p.x - pointer.x;
+        const dy = p.y - pointer.y;
+        const dist = Math.hypot(dx, dy) || 1;
+        if (dist < POINTER_RADIUS) {
+          const force = ((POINTER_RADIUS - dist) / POINTER_RADIUS) * 0.035;
+          p.vx += (dx / dist) * force;
+          p.vy += (dy / dist) * force;
+        }
+      }
+
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.vx *= 0.995;
+      p.vy *= 0.995;
+
+      // keep a minimum drift
+      const sp = Math.hypot(p.vx, p.vy);
+      if (sp < 0.08) {
+        const a = Math.random() * Math.PI * 2;
+        p.vx += Math.cos(a) * 0.02;
+        p.vy += Math.sin(a) * 0.02;
+      } else if (sp > 0.7) {
+        p.vx *= 0.96;
+        p.vy *= 0.96;
+      }
+
+      if (p.x < -20) p.x = width + 20;
+      if (p.x > width + 20) p.x = -20;
+      if (p.y < -20) p.y = height + 20;
+      if (p.y > height + 20) p.y = -20;
     }
 
-    paint();
+    // connections
+    for (let i = 0; i < particles.length; i += 1) {
+      const a = particles[i];
+      for (let j = i + 1; j < particles.length; j += 1) {
+        const b = particles[j];
+        const dx = a.x - b.x;
+        const dy = a.y - b.y;
+        const d2 = dx * dx + dy * dy;
+        if (d2 > LINK_DIST * LINK_DIST) continue;
+        const d = Math.sqrt(d2);
+        const alpha = (1 - d / LINK_DIST) * 0.22;
+        ctx.strokeStyle = `rgba(120, 185, 255, ${alpha.toFixed(3)})`;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+      }
+    }
+
+    // pointer glow links
+    if (pointer.active) {
+      for (let i = 0; i < particles.length; i += 1) {
+        const p = particles[i];
+        const dx = p.x - pointer.x;
+        const dy = p.y - pointer.y;
+        const d = Math.hypot(dx, dy);
+        if (d > POINTER_RADIUS) continue;
+        const alpha = (1 - d / POINTER_RADIUS) * 0.35;
+        ctx.strokeStyle = `rgba(99, 239, 216, ${alpha.toFixed(3)})`;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(pointer.x, pointer.y);
+        ctx.stroke();
+      }
+      const g = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 90);
+      g.addColorStop(0, "rgba(99,239,216,0.18)");
+      g.addColorStop(1, "rgba(99,239,216,0)");
+      ctx.fillStyle = g;
+      ctx.fillRect(pointer.x - 90, pointer.y - 90, 180, 180);
+    }
+
+    // particles
+    for (let i = 0; i < particles.length; i += 1) {
+      const p = particles[i];
+      const twinkle = 0.75 + Math.sin(t * p.tw + p.ph) * 0.25;
+      const alpha = p.a * twinkle;
+      ctx.fillStyle = `rgba(${p.c[0]},${p.c[1]},${p.c[2]},${alpha.toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+
+      // soft glow for larger dots
+      if (p.r > 1.8) {
+        ctx.fillStyle = `rgba(${p.c[0]},${p.c[1]},${p.c[2]},${(alpha * 0.25).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r * 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
     frame = window.requestAnimationFrame(step);
   };
 
@@ -273,360 +468,10 @@ function initProjectRail() {
     window.cancelAnimationFrame(frame);
   };
 
-  const bump = () => {
-    resumeAt = performance.now() + RESUME_DELAY;
-  };
-
-  const nudge = (delta) => {
-    pos = wrap(pos + delta);
-    apply();
-    paint();
-    bump();
-  };
-
-  if (reduceMotion) {
-    measure();
-    paint();
-    rail.addEventListener("scroll", paint, { passive: true });
-
-    let calmTimer = 0;
-    window.addEventListener("resize", () => {
-      window.clearTimeout(calmTimer);
-      calmTimer = window.setTimeout(() => {
-        measure();
-        paint();
-      }, 150);
-    });
-    return;
-  }
-
-  const clone = set.cloneNode(true);
-  clone.removeAttribute("id");
-  clone.setAttribute("aria-hidden", "true");
-  clone.querySelectorAll("[id]").forEach((n) => n.removeAttribute("id"));
-  clone.inert = true;
-  track.appendChild(clone);
-
-  rail.classList.add("is-crawling");
-  measure();
-  pos = 0;
-  apply();
-  paint();
-
-  rail.addEventListener(
-    "wheel",
-    (e) => {
-      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) nudge(-e.deltaX);
-    },
-    { passive: true },
-  );
-
-  rail.addEventListener("pointerdown", (e) => {
-    if (e.pointerType === "touch") return;
-    dragId = e.pointerId;
-    dragFromX = e.clientX;
-    dragFromPos = pos;
-    dragged = false;
-    bump();
-  });
-
-  window.addEventListener("pointermove", (e) => {
-    if (dragId !== e.pointerId) return;
-    const dx = e.clientX - dragFromX;
-    if (!dragged && Math.abs(dx) < DRAG_THRESHOLD) return;
-    if (!dragged) {
-      dragged = true;
-      rail.classList.add("is-dragging");
-    }
-    pos = wrap(dragFromPos + dx);
-    apply();
-    bump();
-  });
-
-  const endDrag = (e) => {
-    if (dragId !== e.pointerId) return;
-    dragId = null;
-    rail.classList.remove("is-dragging");
-    if (dragged) {
-      const swallow = (ev) => {
-        ev.preventDefault();
-        ev.stopPropagation();
-      };
-      rail.addEventListener("click", swallow, { capture: true, once: true });
-      window.setTimeout(
-        () => rail.removeEventListener("click", swallow, { capture: true }),
-        0,
-      );
-    }
-    bump();
-  };
-
-  window.addEventListener("pointerup", endDrag);
-  window.addEventListener("pointercancel", endDrag);
-
-  rail.addEventListener("keydown", (e) => {
-    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-    e.preventDefault();
-    const stride = Math.max(200, rail.clientWidth * 0.6);
-    nudge(e.key === "ArrowRight" ? -stride : stride);
-  });
-
-  set.querySelectorAll("details").forEach((node) => {
-    node.addEventListener("toggle", bump);
-  });
-
-  let resizeTimer = 0;
-  window.addEventListener("resize", () => {
-    window.clearTimeout(resizeTimer);
-    resizeTimer = window.setTimeout(() => {
-      measure();
-      pos = wrap(pos);
-      apply();
-      paint();
-    }, 150);
-  });
-
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) stop();
-    else start();
-  });
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      rail.dataset.blocked = entries.some((e) => e.isIntersecting)
-        ? "false"
-        : "true";
-    },
-    { threshold: 0.08 },
-  );
-  rail.dataset.blocked = "true";
-  observer.observe(rail);
-
-  start();
-}
-
-function initStarWarp() {
-  const canvas = document.getElementById("bgCanvas");
-  if (!canvas) return;
-
-  const ctx = canvas.getContext("2d", { alpha: true });
-  if (!ctx) return;
-
-  const reduceMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  ).matches;
-
-  const MAX_DPR = 1.25;
-  const AREA_PER_STAR = 1700;
-  const MIN_STARS = 160;
-  const MAX_STARS = 1000;
-  const FOCAL = 340;
-  const NEAR = 14;
-  const FAR = 1100;
-  const SPEED = 165;
-  const YAW_LIMIT = 0.4;
-  const PITCH_LIMIT = 0.28;
-  const IDLE_WOBBLE = 0.1;
-  const MAX_WIDTH = 7;
-  const MIN_WIDTH = 0.6;
-
-  const TINTS = [
-    [255, 255, 255],
-    [222, 236, 255],
-    [186, 214, 255],
-    [255, 238, 214],
-  ];
-  const TINT_WEIGHTS = [0.52, 0.24, 0.16, 0.08];
-
-  let stars = [];
-  let width = 0;
-  let height = 0;
-  let cx = 0;
-  let cy = 0;
-  let spread = 0;
-  let yaw = 0;
-  let pitch = 0;
-  let targetYaw = 0;
-  let targetPitch = 0;
-  let pointerLive = false;
-  let frame = 0;
-  let running = false;
-  let startTime = 0;
-
-  const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
-
-  const pickTint = () => {
-    let roll = Math.random();
-    for (let i = 0; i < TINT_WEIGHTS.length; i += 1) {
-      if (roll < TINT_WEIGHTS[i]) return i;
-      roll -= TINT_WEIGHTS[i];
-    }
-    return 0;
-  };
-
-  const makeStar = (fresh) => {
-    const bright = Math.random() < 0.09;
-    return {
-      x: (Math.random() * 2 - 1) * spread,
-      y: (Math.random() * 2 - 1) * spread,
-      z: fresh ? FAR * (0.15 + Math.random() * 0.85) : FAR,
-      weight: (0.5 + Math.random() * 1.5) * (bright ? 1.8 : 1),
-      alpha: (0.4 + Math.random() * 0.6) * (bright ? 1.5 : 1),
-      tint: pickTint(),
-      px: 0,
-      py: 0,
-      seeded: false,
-    };
-  };
-
-  const build = () => {
-    const count = Math.round(
-      clamp((width * height) / AREA_PER_STAR, MIN_STARS, MAX_STARS),
-    );
-    stars = [];
-    for (let i = 0; i < count; i += 1) stars.push(makeStar(true));
-  };
-
-  const resize = () => {
-    width = window.innerWidth;
-    height = window.innerHeight;
-    const dpr = clamp(window.devicePixelRatio || 1, 1, MAX_DPR);
-    canvas.width = Math.round(width * dpr);
-    canvas.height = Math.round(height * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.lineCap = "round";
-    cx = width / 2;
-    cy = height / 2;
-    spread = Math.max(width, height) * 0.75;
-    build();
-  };
-
-  const project = (star) => {
-    const cyw = Math.cos(yaw);
-    const syw = Math.sin(yaw);
-    const cp = Math.cos(pitch);
-    const sp = Math.sin(pitch);
-
-    const rx = star.x * cyw + star.z * syw;
-    const rz = -star.x * syw + star.z * cyw;
-    const ry = star.y * cp - rz * sp;
-    const rz2 = star.y * sp + rz * cp;
-
-    const depth = Math.max(rz2, NEAR);
-    const scale = FOCAL / depth;
-    return { x: cx + rx * scale, y: cy + ry * scale, depth };
-  };
-
-  const render = () => {
-    ctx.clearRect(0, 0, width, height);
-
-    for (let i = 0; i < stars.length; i += 1) {
-      const star = stars[i];
-      const p = project(star);
-      const scale = FOCAL / p.depth;
-      const tint = TINTS[star.tint];
-
-      if (!star.seeded) {
-        star.px = p.x + (p.x - cx) * 0.03;
-        star.py = p.y + (p.y - cy) * 0.03;
-        star.seeded = true;
-      }
-
-      const depthFade = 0.32 + 0.68 * clamp(1 - p.depth / FAR, 0, 1);
-      const alpha = clamp(star.alpha * depthFade * 1.6, 0, 1);
-      const stroke = clamp(
-        star.weight * scale * 0.05,
-        MIN_WIDTH,
-        MAX_WIDTH,
-      );
-
-      ctx.strokeStyle = `rgba(${tint[0]}, ${tint[1]}, ${tint[2]}, ${(
-        alpha * 0.16
-      ).toFixed(3)})`;
-      ctx.lineWidth = stroke * 3;
-      ctx.beginPath();
-      ctx.moveTo(star.px, star.py);
-      ctx.lineTo(p.x, p.y);
-      ctx.stroke();
-
-      ctx.strokeStyle = `rgba(${tint[0]}, ${tint[1]}, ${tint[2]}, ${alpha.toFixed(3)})`;
-      ctx.lineWidth = stroke;
-      ctx.beginPath();
-      ctx.moveTo(star.px, star.py);
-      ctx.lineTo(p.x, p.y);
-      ctx.stroke();
-
-      star.px = p.x;
-      star.py = p.y;
-    }
-  };
-
-  const renderStatic = () => {
-    ctx.clearRect(0, 0, width, height);
-
-    for (let i = 0; i < stars.length; i += 1) {
-      const star = stars[i];
-      const p = project(star);
-      const scale = FOCAL / p.depth;
-      const tint = TINTS[star.tint];
-      const depthFade = 0.32 + 0.68 * clamp(1 - p.depth / FAR, 0, 1);
-      const alpha = clamp(star.alpha * depthFade * 1.6, 0, 1);
-      const r = Math.max(0.7, Math.min(star.weight * scale * 0.5, 3));
-
-      ctx.fillStyle = `rgba(${tint[0]}, ${tint[1]}, ${tint[2]}, ${alpha.toFixed(3)})`;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  };
-
-  const advance = (dt) => {
-    for (let i = 0; i < stars.length; i += 1) {
-      const star = stars[i];
-      star.z -= SPEED * dt;
-      if (star.z <= NEAR) {
-        stars[i] = makeStar(false);
-        stars[i].seeded = false;
-      }
-    }
-  };
-
-  const draw = (now) => {
-    if (!startTime) startTime = now;
-    const dt = Math.min((now - startTime) / 1000, 0.05);
-    const clock = (now - startTime) / 1000;
-    startTime = now;
-
-    if (!pointerLive) {
-      targetYaw = Math.sin(clock * 0.17) * IDLE_WOBBLE;
-      targetPitch = Math.cos(clock * 0.12) * IDLE_WOBBLE * 0.55;
-    }
-
-    yaw += (targetYaw - yaw) * 0.05;
-    pitch += (targetPitch - pitch) * 0.05;
-
-    advance(dt);
-    render();
-    frame = window.requestAnimationFrame(draw);
-  };
-
-  const start = () => {
-    if (running) return;
-    running = true;
-    startTime = 0;
-    frame = window.requestAnimationFrame(draw);
-  };
-
-  const stop = () => {
-    if (!running) return;
-    running = false;
-    window.cancelAnimationFrame(frame);
-  };
-
   resize();
 
   if (reduceMotion) {
-    renderStatic();
+    drawStatic();
     canvas.classList.add("is-ready");
     return;
   }
@@ -636,7 +481,7 @@ function initStarWarp() {
     window.clearTimeout(resizeTimer);
     resizeTimer = window.setTimeout(() => {
       resize();
-      startTime = 0;
+      last = 0;
     }, 180);
   });
 
@@ -644,23 +489,20 @@ function initStarWarp() {
     "pointermove",
     (e) => {
       if (e.pointerType === "touch") return;
-      pointerLive = true;
-      targetYaw = ((e.clientX / width) * 2 - 1) * YAW_LIMIT;
-      targetPitch = ((e.clientY / height) * 2 - 1) * PITCH_LIMIT;
+      pointer.active = true;
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
     },
     { passive: true },
   );
 
   window.addEventListener("pointerleave", () => {
-    pointerLive = false;
+    pointer.active = false;
   });
 
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) {
-      stop();
-    } else {
-      start();
-    }
+    if (document.hidden) stop();
+    else start();
   });
 
   if (document.readyState === "complete") {
@@ -671,3 +513,4 @@ function initStarWarp() {
     requestAnimationFrame(() => canvas.classList.add("is-ready"));
   }
 }
+
