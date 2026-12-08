@@ -2203,12 +2203,12 @@ section[id] {
 
 .reveal {
   opacity: 0;
-  transform: translateY(34px) scale(0.985);
-  filter: blur(6px);
+  transform: translateY(20px) scale(0.99);
+  filter: blur(4px);
   transition:
-    opacity 0.8s ease,
-    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.8s ease;
+    opacity 0.4s ease,
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.4s ease;
   transition-delay: var(--reveal-delay, 0s);
   will-change: opacity, transform;
 }
@@ -2227,13 +2227,13 @@ section[id] {
 .reveal .stack-panel,
 .reveal .stack-item {
   opacity: 0;
-  transform: translateY(22px) scale(0.98);
+  transform: translateY(14px) scale(0.985);
   transition:
-    opacity 0.6s ease,
-    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.35s ease,
-    box-shadow 0.35s ease,
-    background 0.35s ease;
+    opacity 0.32s ease,
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
   transition-delay: var(--stagger, 0s);
 }
 
