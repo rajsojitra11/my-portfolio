@@ -126,22 +126,18 @@
           obs.unobserve(entry.target);
         });
       },
-      { threshold: 0.1, rootMargin: "0px 0px -4% 0px" },
+      { threshold: 0.05, rootMargin: "0px 0px 10% 0px" },
     );
 
-    reveals.forEach((item, idx) => {
-      item.style.setProperty("--reveal-delay", `${Math.min(idx * 0.02, 0.1)}s`);
+    reveals.forEach((item) => {
+      item.style.setProperty("--reveal-delay", "0s");
       observer.observe(item);
     });
   }
 
   // Stagger children inside reveal sections
   document.querySelectorAll(".reveal .card, .reveal .timeline-item, .reveal .hero-stat, .reveal .highlight, .reveal .project-card, .reveal .stack-item, .reveal .stack-panel").forEach((el) => {
-    const parent = el.parentElement;
-    if (!parent) return;
-    const siblings = [...parent.children].filter((c) => c.matches(".card,.timeline-item,.hero-stat,.highlight,.project-card,.stack-item,.stack-panel"));
-    const index = Math.max(0, siblings.indexOf(el));
-    el.style.setProperty("--stagger", `${(index % 8) * 0.035}s`);
+    el.style.setProperty("--stagger", "0s");
   });
 
   // Subtle tilt on hover for project/service cards (pointer devices)
